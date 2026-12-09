@@ -139,7 +139,6 @@
   .hero h1 .nw:nth-child(2){animation-delay:.38s}
   .role-line{margin-top:28px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);animation:rise .8s .6s cubic-bezier(.2,.7,.2,1) both}
   .role-cycle{color:var(--gold);display:inline-block;min-width:20ch;transition:opacity .35s ease,transform .35s ease}
-  .role-cycle.out{opacity:0;transform:translateY(-8px)}
   .role-cycle.in{opacity:1;transform:translateY(0)}
   .hero-tag{margin-top:26px;font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.3rem);color:var(--text-pale);line-height:1.5;text-align:justify;hyphens:auto;-webkit-hyphens:auto;animation:rise .8s .75s cubic-bezier(.2,.7,.2,1) both}
   .portrait-wrap{position:relative;width:360px;height:360px;flex-shrink:0;animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both}
@@ -401,7 +400,6 @@
   .contact .eyebrow{color:var(--gold)}
   .contact h2{color:var(--paper);font-size:clamp(2.2rem,5.5vw,3.6rem);max-width:18ch;margin:16px 0 26px}
   .contact p{font-size:1.1rem;color:var(--text-pale);text-align:justify}
-  .contact .roles{color:var(--text-faint);font-size:.98rem}
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
   .cta{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:999px;padding:14px 26px;border:1px solid var(--teal-mid);color:var(--text-pale);transition:border-color .2s,background .2s}
   .cta:hover{border-color:var(--gold);color:var(--paper)}
@@ -492,7 +490,7 @@
     <div class="hero-text">
       <span class="eyebrow">Data Engineer &amp; Architect &nbsp;&middot;&nbsp; New York, NY</span>
       <h1><span class="nw">Shubham</span> <span class="nw">Malpani</span></h1>
-      <div class="role-line">Open to <span class="role-cycle in" id="roleCycle">Senior Data Engineer</span></div>
+      <div class="role-line">Senior Data Engineering Lead at <span class="role-cycle in">Provoke Solutions</span></div>
       <p class="hero-tag">Data and AI leader with five years turning data into a strategic asset. I build the governed platforms and the AI layers that sit on top of them, so everyone in an organization, whatever their technical skill, has what they need to do their work well and make more informed decisions.</p>
       <div class="cta-row" style="margin-top:28px">
         <a class="cta primary" href="mailto:shubham.malpani@gmail.com">Email me</a>
@@ -1101,8 +1099,7 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Got an ambiguous data problem? That's my favorite kind.</h2>
-    <p>I'm looking for a team with real data problems that wants someone to own them end to end.</p>
-    <p class="roles">Open to Senior Data Engineer, Data Architect, AI + Data Engineer, or Analytics Engineer.</p>
+    <p>Currently Senior Data Engineering Lead at Provoke Solutions. Always happy to talk data platforms, AI, or the right next thing.</p>
     <div class="cta-row">
       <a class="cta primary" href="mailto:shubham.malpani@gmail.com">Email me</a>
       <a class="cta" href="https://www.linkedin.com/in/malpanishubham/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn</a>
@@ -1348,33 +1345,6 @@
     resizeTimer = setTimeout(function(){ sizeCanvas(); renderGrid(); seed(); if (reduce) frame(1200); }, 150);
   });
   } catch(e){ console.warn("Canvas init failed:", e); }
-
-  /* role cycler with IntersectionObserver cleanup */
-  try {
-  var roles = ["Senior Data Engineer","Data Architect","AI + Data Engineer","Analytics Engineer"];
-  var roleEl = document.getElementById("roleCycle");
-  var ri = 0;
-  var roleInterval = null;
-  if (!reduce && roleEl){
-    var heroObs = new IntersectionObserver(function(entries){
-      if (entries[0].isIntersecting) {
-        if (!roleInterval) {
-          roleInterval = setInterval(function(){
-            roleEl.className = "role-cycle out";
-            setTimeout(function(){
-              ri = (ri + 1) % roles.length;
-              roleEl.textContent = roles[ri];
-              roleEl.className = "role-cycle in";
-            }, 350);
-          }, 2400);
-        }
-      } else {
-        if (roleInterval) { clearInterval(roleInterval); roleInterval = null; }
-      }
-    });
-    heroObs.observe(document.querySelector(".hero"));
-  }
-  } catch(e){ console.warn("Role cycler failed:", e); }
 
   /* generic accordion */
   function setupAccordion(selector){
