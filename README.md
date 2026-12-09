@@ -17,13 +17,13 @@ A single-page editorial portfolio built as one self-contained HTML file. No fram
 
 ## Running locally
 
-Open `shubham_website_v3.html` directly in a browser, or serve it:
+Open `index.html` directly in a browser, or serve it:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000/shubham_website_v3.html`.
+Then visit `http://localhost:8000/`.
 
 ## Tech
 
