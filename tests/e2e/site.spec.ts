@@ -88,6 +88,27 @@ test('6 timeline accordion', async ({ page }) => {
   await expect(panel).not.toHaveClass(/open/);
 });
 
+// Facts are duplicated by hand across the page, JSON-LD and llms.txt. Update CURRENT when the role changes.
+const CURRENT = { title: 'Senior Data Engineering Lead', org: 'Provoke Solutions' };
+
+test('10 current role is consistent everywhere', async ({ page, request }) => {
+  await page.goto('/');
+  for (const where of ['.hero .role-line', '.timeline', '.contact']) {
+    const text = (await page.locator(where).textContent()) || ''; // textContent: CSS uppercases the hero line
+    expect(text, where).toContain(CURRENT.title);
+    expect(text, where).toContain(CURRENT.org);
+  }
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() || '{}');
+  const person = ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'Person');
+  expect(person.worksFor.name).toBe(CURRENT.org);
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain(CURRENT.title);
+  expect(llms).toContain(CURRENT.org);
+  // Quietly open: no "Open to <roles>" job-search line on the page or in llms.txt.
+  expect(await page.locator('body').innerText()).not.toMatch(/\bopen to\b/i);
+  expect(llms).not.toMatch(/\bopen to\b/i);
+});
+
 test('7 links', async ({ page, request }) => {
   const pdf = await request.get('/resume.pdf');
   expect(pdf.status()).toBe(200);

@@ -2,7 +2,7 @@
 
 > Data engineer and architect in New York. I build governed data platforms and production AI for professional services firms.
 
-Open to Senior Data Engineer, Data Architect, AI + Data Engineer, or Analytics Engineer roles.
+Currently Senior Data Engineering Lead at Provoke Solutions (since September 2026).
 
 ## Pages
 - [Portfolio](https://shubhammalpani.com/): one-page site with work, timeline and contact
