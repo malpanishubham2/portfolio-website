@@ -1,0 +1,25 @@
+# Shubham Malpani
+
+> Data engineer and architect in New York. I build governed data platforms and production AI for professional services firms.
+
+Open to Senior Data Engineer, Data Architect, AI + Data Engineer, or Analytics Engineer roles.
+
+## Pages
+- [Portfolio](https://shubhammalpani.com/): one-page site with work, timeline and contact
+- [Resume](https://shubhammalpani.com/resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/malpanishubham/)
+- [GitHub](https://github.com/malpanishubham2)
+
+## Work
+- Data platform from scratch: Microsoft Fabric medallion architecture consolidating 21+ source systems, 125 pipelines across 3 environments, 400+ users.
+- AI analytics layer: MCP servers and Claude let non-technical leaders query the warehouse in plain language. 65 tools across 7 MCP servers, 94.5% query success rate. It identified $7.6M of unrealized capacity.
+- Other builds: revenue reconciliation ($200K recovered), employee provisioning automation, month-end reporting automation, AI entity resolution, CI/CD, Terraform IaC, event-driven financial reporting, self-service BI training.
+
+## Background
+- B.E. Electronics & Telecom, University of Mumbai
+- M.S. Information Management, Certificate in Data Science, Syracuse University
+- Data Analyst (Kiwi Partners), Associate Director, Data Engineering & Analytics (Arabella Advisors), Data Architect (Vital Impact Group)
+- Senior Data Engineering Lead, Provoke Solutions (since September 2026)
+
+## Skills
+Python, PySpark, SQL, Microsoft Fabric, Azure, Terraform, Power BI, MCP servers, Generative AI, Agentic AI, Medallion architecture, Data modeling, CI/CD

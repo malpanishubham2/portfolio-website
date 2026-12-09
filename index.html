@@ -8,13 +8,51 @@
 <meta property="og:title" content="Shubham Malpani, Data Engineer &amp; Architect">
 <meta property="og:description" content="Shubham Malpani. Data engineer and architect in New York. I build governed data platforms and production AI for professional services firms.">
 <meta property="og:image" content="https://shubhammalpani.com/assets/portrait.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Portrait of Shubham Malpani">
+<meta property="og:site_name" content="Shubham Malpani">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shubhammalpani.com">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://shubhammalpani.com/">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Shubham Malpani, Data Engineer &amp; Architect">
 <meta name="twitter:description" content="Shubham Malpani. Data engineer and architect in New York. I build governed data platforms and production AI for professional services firms.">
 <meta name="twitter:image" content="https://shubhammalpani.com/assets/portrait.jpg">
-<link rel="canonical" href="https://shubhammalpani.com">
+<link rel="canonical" href="https://shubhammalpani.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://shubhammalpani.com/#website",
+      "url": "https://shubhammalpani.com/",
+      "name": "Shubham Malpani",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://shubhammalpani.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://shubhammalpani.com/#person",
+      "name": "Shubham Malpani",
+      "jobTitle": "Data Engineer & Architect",
+      "url": "https://shubhammalpani.com/",
+      "image": "https://shubhammalpani.com/assets/portrait.jpg",
+      "description": "Data engineer and architect in New York. I build governed data platforms and production AI for professional services firms.",
+      "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
+      "worksFor": { "@type": "Organization", "name": "Provoke Solutions" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "University of Mumbai" },
+        { "@type": "CollegeOrUniversity", "name": "Syracuse University" }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/malpanishubham/",
+        "https://github.com/malpanishubham2"
+      ]
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#071D23">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071D23'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23D9A13B' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 <style>
@@ -549,7 +587,7 @@
       </button>
     </div>
 
-    <article class="proj active reveal" id="proj-01" role="tabpanel" aria-labelledby="tab-01">
+    <div class="proj active reveal" id="proj-01" role="tabpanel" aria-labelledby="tab-01">
       <div class="proj-copy">
         <span class="proj-num">01</span><span class="proj-cat">Data Platform</span>
         <h3>An entire data platform, from scratch.</h3>
@@ -702,9 +740,9 @@
         </div>
         <p class="demo-note">Sample data. The traced record is highlighted in gold.</p>
       </div>
-    </article>
+    </div>
 
-    <article class="proj reveal" id="proj-02" role="tabpanel" aria-labelledby="tab-02">
+    <div class="proj reveal" id="proj-02" role="tabpanel" aria-labelledby="tab-02">
       <div class="proj-copy">
         <span class="proj-num">02</span><span class="proj-cat">AI + Data</span>
         <h3>The AI analytics layer, and the $7.6M it found.</h3>
@@ -779,7 +817,7 @@
           </div>
         </details>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 
@@ -1009,6 +1047,13 @@
         <div class="tl-body tl-static">
           <div class="tl-title">M.S. AI in Business</div>
           <div class="tl-place">Harrisburg University</div>
+        </div>
+      </li>
+      <li class="tl-item big">
+        <span class="tl-year">2026</span><span class="tl-dot"></span>
+        <div class="tl-body tl-static">
+          <div class="tl-title">Senior Data Engineering Lead</div>
+          <div class="tl-place">Provoke Solutions &middot; since September 2026</div>
         </div>
       </li>
     </ol>
@@ -1364,7 +1409,7 @@
     var metric = card.querySelector(".more-metric");
     var panel = card.querySelector(".more-panel");
     var tags = (card.getAttribute("data-tags") || "").split(",").filter(Boolean);
-    mmNum.innerHTML = title;
+    mmNum.textContent = title;
     mmTitle.textContent = metric ? metric.textContent : "";
     mmTags.innerHTML = tags.map(function(t){ return '<span class="tag">' + t.trim() + '</span>'; }).join("");
     mmBody.innerHTML = panel ? panel.innerHTML : "";
@@ -1421,8 +1466,9 @@
 
   projTabs.forEach(function(tab){
     tab.addEventListener("click", function(){
-      projTabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      projTabs.forEach(function(t){ t.setAttribute("aria-selected","false"); t.setAttribute("tabindex","-1"); });
       tab.setAttribute("aria-selected","true");
+      tab.setAttribute("tabindex","0");
       document.querySelectorAll('.proj[role="tabpanel"]').forEach(function(p){
         p.classList.remove("active");
         p.setAttribute("inert","");
@@ -1451,7 +1497,7 @@
       tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
     });
   }
-  var deepTab = location.hash && document.querySelector('.proj-tab[aria-controls="' + location.hash.slice(1) + '"]');
+  var deepTab = location.hash && document.querySelector('.proj-tab[aria-controls="' + CSS.escape(location.hash.slice(1)) + '"]');
   if (deepTab) deepTab.click();
   } catch(e){ console.warn("Tabs init failed:", e); }
 
@@ -1647,14 +1693,8 @@
       var el = document.querySelector(it.target);
       if (el) el.scrollIntoView({behavior: reduce ? "auto" : "smooth"});
     } else if (it.type === "ask"){
-      document.querySelectorAll('.proj-tab').forEach(function(t){ t.setAttribute("aria-selected","false"); });
       var tab02 = document.getElementById("tab-02");
-      if (tab02) {
-        tab02.setAttribute("aria-selected","true");
-        document.querySelectorAll('.proj[role="tabpanel"]').forEach(function(p){ p.classList.remove("active"); });
-        var panel02 = document.getElementById("proj-02");
-        if (panel02){ panel02.classList.add("active"); panel02.classList.add("in"); }
-      }
+      if (tab02) tab02.click();
       var work = document.getElementById("work");
       if (work) work.scrollIntoView({behavior: reduce ? "auto" : "smooth"});
       var chip = document.querySelector('.chip[data-q="' + it.key + '"]');
